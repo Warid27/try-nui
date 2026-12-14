@@ -394,28 +394,71 @@ body {
   }
 
   .debug-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 12px;
+  }
+
+  /* On a phone the toggle collapses the panel to its header instead of
+     hiding it, so the toggle button stays reachable to open it again */
+  #debug-panel {
+    min-width: 0;
+    max-width: calc(100vw - 96px);
+  }
+
+  #debug-panel.hidden {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  #debug-panel.hidden .debug-grid {
+    display: none;
+  }
+
+  #debug-panel.hidden .debug-header {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .debug-toggle {
+    min-width: 36px;
+    min-height: 36px;
   }
 
   .debug-value {
     font-size: 11px;
   }
 
+  /* Keep the guide clear of the camera preview in the bottom-right corner */
   #gesture-guide {
     bottom: 8px;
     left: 8px;
-    padding: 10px 14px;
+    padding: 10px 12px;
+    max-width: calc(100vw - 112px - 24px);
+  }
+
+  #gesture-guide h3 {
+    font-size: 10px;
+    letter-spacing: 1px;
   }
 
   #gesture-guide li {
     font-size: 12px;
+    line-height: 1.3;
+    align-items: flex-start;
   }
 
   #webcam {
-    width: 140px;
-    height: 105px;
+    width: 112px;
+    height: 84px;
     bottom: 8px;
     right: 8px;
+  }
+
+  #error-toast {
+    width: calc(100vw - 32px);
+    text-align: center;
   }
 
   .github-link {
